@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/pwa-icons/crimson-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=overlays-content" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c0808" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f2f2" media="(prefers-color-scheme: light)" />
+    <meta name="description" content="Personal budget tracker. Data stays on your device." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Budget Tracker" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Budget Tracker</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('mint-budget-settings')
+          var mode = 'system'
+          var palette = 'crimson'
+          var palettes = {
+            crimson: 1,
+            ocean: 1,
+            forest: 1,
+            amber: 1,
+            slate: 1,
+            rose: 1,
+            violet: 1,
+            teal: 1,
+            coral: 1,
+            indigo: 1,
+            fuchsia: 1,
+            sky: 1,
+          }
+          if (raw) {
+            var parsed = JSON.parse(raw)
+            if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system')) {
+              mode = parsed.theme
+            }
+            if (parsed && parsed.palette && palettes[parsed.palette]) {
+              palette = parsed.palette
+            }
+          }
+          var resolved =
+            mode === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : mode
+          document.documentElement.setAttribute('data-theme', resolved)
+          document.documentElement.setAttribute('data-palette', palette)
+          document.documentElement.style.colorScheme = resolved
+
+          function syncInstallIcons() {
+            var apple = document.querySelector('link[rel="apple-touch-icon"]')
+            if (apple) apple.setAttribute('href', '/pwa-icons/' + palette + '-192.png')
+            var manifest = document.querySelector('link[rel="manifest"]')
+            if (manifest) {
+              manifest.setAttribute('href', '/manifests/' + palette + '.webmanifest')
+            } else {
+              manifest = document.createElement('link')
+              manifest.rel = 'manifest'
+              manifest.href = '/manifests/' + palette + '.webmanifest'
+              document.head.appendChild(manifest)
+            }
+          }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', syncInstallIcons)
+          } else {
+            syncInstallIcons()
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

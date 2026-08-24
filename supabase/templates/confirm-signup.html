@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Confirm your email — Daniel</title>
+    <!--
+      Supabase → Authentication → Email Templates → Confirm signup
+      Subject: Confirm your Daniel account
+      Paste this entire file into the Body field.
+    -->
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background-color: #f7f2f2;
+      color: #1c1214;
+      font-family:
+        'IBM Plex Sans',
+        'Source Sans 3',
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Helvetica,
+        Arial,
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+    "
+  >
+    <div style="display: none; max-height: 0; overflow: hidden; opacity: 0">
+      Confirm your email to finish setting up Daniel cloud sync.
+    </div>
+
+    <table
+      role="presentation"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      width="100%"
+      style="background-color: #f7f2f2; margin: 0; padding: 0"
+    >
+      <tr>
+        <td align="center" style="padding: 40px 16px">
+          <table
+            role="presentation"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            width="100%"
+            style="max-width: 520px; margin: 0 auto"
+          >
+            <!-- Brand mark -->
+            <tr>
+              <td align="center" style="padding: 0 0 28px">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td
+                      style="
+                        width: 40px;
+                        height: 40px;
+                        background-color: #b91c1c;
+                        border-radius: 10px;
+                        text-align: center;
+                        vertical-align: middle;
+                        font-family: Georgia, 'Times New Roman', serif;
+                        font-size: 22px;
+                        font-weight: 700;
+                        line-height: 40px;
+                        color: #fff8f6;
+                      "
+                    >
+                      D
+                    </td>
+                    <td
+                      style="
+                        padding-left: 12px;
+                        font-family: Georgia, 'Times New Roman', serif;
+                        font-size: 26px;
+                        font-weight: 600;
+                        letter-spacing: -0.02em;
+                        color: #1c1214;
+                        line-height: 1;
+                      "
+                    >
+                      Daniel
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Card -->
+            <tr>
+              <td
+                style="
+                  background-color: #fffcfc;
+                  border: 1px solid #e6d6d7;
+                  border-radius: 18px;
+                  padding: 0;
+                  overflow: hidden;
+                "
+              >
+                <!-- Accent bar -->
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                  <tr>
+                    <td style="height: 4px; background-color: #9f1d24; font-size: 0; line-height: 0">
+                      &nbsp;
+                    </td>
+                  </tr>
+                </table>
+
+                <table
+                  role="presentation"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                  width="100%"
+                >
+                  <tr>
+                    <td style="padding: 36px 32px 28px">
+                      <p
+                        style="
+                          margin: 0 0 8px;
+                          font-size: 12px;
+                          font-weight: 600;
+                          letter-spacing: 0.08em;
+                          text-transform: uppercase;
+                          color: #9f1d24;
+                        "
+                      >
+                        Email confirmation
+                      </p>
+
+                      <h1
+                        style="
+                          margin: 0 0 14px;
+                          font-family: Georgia, 'Times New Roman', serif;
+                          font-size: 28px;
+                          font-weight: 600;
+                          line-height: 1.25;
+                          letter-spacing: -0.02em;
+                          color: #1c1214;
+                        "
+                      >
+                        Confirm your email
+                      </h1>
+
+                      <p
+                        style="
+                          margin: 0 0 22px;
+                          font-size: 15px;
+                          line-height: 1.55;
+                          color: #7a5a5c;
+                        "
+                      >
+                        Welcome to Daniel. Confirm
+                        <strong style="color: #1c1214; font-weight: 600">{{ .Email }}</strong>
+                        to enable cloud sync across your devices.
+                      </p>
+
+                      <!-- CTA -->
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td
+                            align="center"
+                            style="
+                              background-color: #9f1d24;
+                              border-radius: 12px;
+                            "
+                          >
+                            <a
+                              href="{{ .ConfirmationURL }}"
+                              target="_blank"
+                              style="
+                                display: inline-block;
+                                padding: 14px 28px;
+                                font-size: 15px;
+                                font-weight: 600;
+                                line-height: 1.2;
+                                color: #fff8f8;
+                                text-decoration: none;
+                                border-radius: 12px;
+                              "
+                            >
+                              Confirm email address
+                            </a>
+                          </td>
+                        </tr>
+                      </table>
+
+                      <p
+                        style="
+                          margin: 24px 0 0;
+                          font-size: 13px;
+                          line-height: 1.5;
+                          color: #7a5a5c;
+                        "
+                      >
+                        This link expires soon. If you did not create a Daniel account, you can
+                        ignore this email.
+                      </p>
+                    </td>
+                  </tr>
+
+                  <!-- Fallback link -->
+                  <tr>
+                    <td style="padding: 0 32px 32px">
+                      <table
+                        role="presentation"
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                        width="100%"
+                        style="
+                          background-color: #f6efef;
+                          border: 1px solid #e6d6d7;
+                          border-radius: 12px;
+                        "
+                      >
+                        <tr>
+                          <td style="padding: 14px 16px">
+                            <p
+                              style="
+                                margin: 0 0 6px;
+                                font-size: 12px;
+                                font-weight: 600;
+                                color: #7a5a5c;
+                              "
+                            >
+                              Button not working?
+                            </p>
+                            <p
+                              style="
+                                margin: 0;
+                                font-size: 12px;
+                                line-height: 1.45;
+                                color: #9f1d24;
+                                word-break: break-all;
+                              "
+                            >
+                              <a
+                                href="{{ .ConfirmationURL }}"
+                                target="_blank"
+                                style="color: #9f1d24; text-decoration: underline"
+                                >{{ .ConfirmationURL }}</a
+                              >
+                            </p>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td align="center" style="padding: 28px 8px 0">
+                <p
+                  style="
+                    margin: 0 0 6px;
+                    font-size: 13px;
+                    line-height: 1.45;
+                    color: #7a5a5c;
+                  "
+                >
+                  Daniel — personal budget tracker
+                </p>
+                <p style="margin: 0; font-size: 12px; line-height: 1.4; color: #a8898a">
+                  Sent for account verification only. No marketing.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

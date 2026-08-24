@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "Budget Tracker",
+  "short_name": "Budget Tracker",
+  "description": "Personal budget tracker. Data stays on your device.",
+  "theme_color": "#0a0e14",
+  "background_color": "#0a0e14",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "en",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/pwa-icons/ocean-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icons/ocean-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icons/ocean-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
